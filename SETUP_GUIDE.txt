@@ -1,0 +1,62 @@
+판매량 추적 3 설치 안내 (새 컴퓨터)
+
+대시보드 주소
+https://yongki6696.github.io/competitor-stock-3/
+
+1번, 2번 프로그램과 완전히 따로 돌아가요 (2번을 그대로 복제, 깃허브 yongki6696 계정)
+깃허브 저장소, 대시보드, 탬퍼몽키 추적기, 작업 스케줄러 이름 모두 따로예요
+휴대폰 알림은 1번과 같은 알림 이름으로 오고 제목 앞에 [추적3]이 붙어요
+
+1. 준비
+Git for Windows 설치 https://git-scm.com
+크롬에 네이버 로그인 (로그인 상태 유지 체크)
+
+2. 폴더 받기 (이 파일 하나만 받으면 나머지는 자동으로 받아져요)
+크롬에서 https://github.com/yongki6696/competitor-stock-3 열기 (로그인 안 해도 열려요)
+파일 목록에서 restore_setup.bat 누르기
+오른쪽 위 아래 화살표 모양 Download raw file 누르기
+크롬이 위험할 수 있는 파일이라고 하면 유지 누르기
+다운로드 폴더의 restore_setup.bat 을 바탕화면으로 옮기고 더블클릭
+Windows의 PC 보호 창이 뜨면 추가 정보 누르고 실행 누르기
+바탕화면에 competitor-stock-3 폴더가 생기고 자동조회가 등록되고 절전이 꺼져요 (매시 깨어나서 07시, 16시에만 조회)
+깃허브 로그인 창이 뜨면 yongki6696 계정으로 로그인
+
+3. 탬퍼몽키
+크롬 웹 스토어에서 Tampermonkey 설치
+크롬 주소창에 chrome://extensions 입력, 탬퍼몽키 세부정보에서 사용자 스크립트 허용 켜기
+크롬 주소창에 아래 주소 붙여넣고 엔터, 설치 누르기
+https://raw.githubusercontent.com/yongki6696/competitor-stock-3/main/backup/tampermonkey_tracker.user.js
+이름이 스마트스토어 판매량 추적기 3 인지 확인
+
+4. 연결 코드
+대시보드 주소를 열면 위쪽에 연결 코드 넣는 칸이 떠요
+연결 코드 = competitor-stock-3 저장소에 쓰기 권한이 있는 깃허브 토큰
+yongki6696 계정으로 로그인한 깃허브에서 새로 발급해야 해요 (1번, 2번에 쓰는 ds4eqm-lgtm 토큰으로는 이 저장소에 못 써요)
+깃허브 Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token
+(Repository access 에 competitor-stock-3, Contents 읽기쓰기)
+알림 이름 칸에는 ntfy 앱에서 구독한 이름 넣기
+
+5. 상품 링크 넣기
+competitor-stock-3 폴더 products.txt 를 메모장으로 열어서 링크를 한 줄에 하나씩
+[데코타일] [장판] 같은 대괄호 줄 아래에 넣으면 그 분류로 묶여요
+링크 뒤에 한 칸 띄고 2장, 9장 처럼 쓰면 그만큼을 1박스로 계산
+저장하고 products_upload.bat 더블클릭
+하루 2번 07시, 16시에 전체 조회 (월 판매량용). 링크 하나에 6초라 473개면 50분 정도, 1000개가 넘으면 자동으로 나눠서 번갈아 조회
+
+6. 시험
+competitor-stock-3 폴더 runnow.bat 더블클릭 (auto_open.bat 은 07시, 16시에만 조회해요)
+탭이 열렸다 닫히고 마지막에 대시보드가 열려서 업로드 완료가 뜨면 성공
+링크가 많으면 다 도는 데 링크 수 x 6초 걸려요
+
+7. 엣지 백업 (선택)
+엣지에도 Tampermonkey 설치하고 edge://extensions 에서 개발자 모드 켜기
+위 추적기 주소를 엣지로 열어 설치, 엣지로 대시보드 열어 연결 코드 저장
+크롬에서 3개 이상 빠지면 빠진 상품만 엣지로 다시 조회
+시험: backup_test_edge.bat 더블클릭
+
+기타
+auto_status.bat 자동조회 상태 보기
+auto_stop.bat 자동조회 끄기
+always_on_setup.bat 24시간 켜두기 설정 다시 하기
+auto_run_log.txt 조회 기록
+runnow.bat 정해진 시각 말고 지금 바로 한 번 조회
