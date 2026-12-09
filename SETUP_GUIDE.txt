@@ -5,7 +5,7 @@ https://yongki6696.github.io/competitor-stock-3/
 
 1번, 2번 프로그램과 완전히 따로 돌아가요 (2번을 그대로 복제, 깃허브 yongki6696 계정)
 깃허브 저장소, 대시보드, 탬퍼몽키 추적기, 작업 스케줄러 이름 모두 따로예요
-휴대폰 알림은 1번과 같은 알림 이름으로 오고 제목 앞에 [추적3]이 붙어요
+휴대폰 알림은 안 써요 (월 판매량만 보는 용도)
 
 1. 준비
 Git for Windows 설치 https://git-scm.com
@@ -34,7 +34,6 @@ https://raw.githubusercontent.com/yongki6696/competitor-stock-3/main/backup/tamp
 yongki6696 계정으로 로그인한 깃허브에서 새로 발급해야 해요 (1번, 2번에 쓰는 ds4eqm-lgtm 토큰으로는 이 저장소에 못 써요)
 깃허브 Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token
 (Repository access 에 competitor-stock-3, Contents 읽기쓰기)
-알림 이름 칸에는 ntfy 앱에서 구독한 이름 넣기
 
 5. 상품 링크 넣기
 competitor-stock-3 폴더 products.txt 를 메모장으로 열어서 링크를 한 줄에 하나씩

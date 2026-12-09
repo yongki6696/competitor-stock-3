@@ -350,6 +350,8 @@ const SWITCH_HOUR = 17;    // 이 시각이 지나면 다음 근무일이 '진�
 const LONG_GAP_HOURS = 40; // 기록 사이가 이보다 길게 비면 기간불명으로 따로 표시
 // 정기 전체 조회 시각 (auto_run.ps1 RunHours, scripts/watchdog.py RUN_HOURS 와 맞출 것)
 const RUN_HOURS = [7, 16];
+// 3번은 휴대폰 알림을 안 씀 (2026-12-09). true 로 바꾸면 알림 이름 칸, 휴대폰 알림 테스트, 알림 실패 표시가 다시 나옴
+const PHONE_ALERTS = false;
 const RUN_GRACE_MIN = 100; // 조회 시작 뒤 이만큼 지나면 그 조회 기록이 올라와 있어야 함 (473개 한 번에 50분 정도)
 // 지금 기준으로 이미 끝났어야 하는 가장 최근 정기 조회 시각
 function lastDueSlot(nowMs) {
@@ -684,12 +686,12 @@ function showTokenSetup(m) {
   el.style.cssText = 'padding:12px 16px;font-size:15px;color:#fff;background:#1d4ed8;line-height:1.8';
   el.innerHTML = `<b>추적기 Ver${m.trackerVersion} 설치 마무리</b> · 아까 복사한 연결 코드를 붙여넣고 저장을 눌러 주세요 (한 번만 하면 됩니다)<br>
     연결 코드 <input id="tsTok" type="password" style="width:320px;padding:4px" placeholder="Ctrl+V">
-    &nbsp;알림 이름(모르면 비워 두기) <input id="tsTopic" style="width:160px;padding:4px">
+    ${PHONE_ALERTS ? '&nbsp;알림 이름(모르면 비워 두기) <input id="tsTopic" style="width:160px;padding:4px">' : ''}
     <button id="tsSave" style="margin-left:8px;padding:4px 12px;font-weight:700;border:0;border-radius:6px;cursor:pointer">저장</button>`;
   document.body.insertBefore(el, document.body.firstChild);
   document.getElementById('tsSave').onclick = async () => {
     const token = document.getElementById('tsTok').value.trim().replace(/^["']|["']$/g, '');
-    const topic = cleanTopic(document.getElementById('tsTopic').value);
+    const topic = PHONE_ALERTS ? cleanTopic((document.getElementById('tsTopic') || {}).value) : '';
     if (!token) { alert('연결 코드를 붙여넣어 주세요.'); return; }
     // 저장 전에 이 저장소에 쓸 수 있는 토큰인지 바로 확인
     const btn = document.getElementById('tsSave');
@@ -731,7 +733,7 @@ function setModeLabel() {
   if (!el) return;
   const mode = editMode();
   let txt;
-  if (mode === 'bridge') txt = '관리용 컴퓨터 · 편집 가능 · <a href="#" id="copyTok">다른 컴퓨터 연결 코드 복사</a> · <a href="#" id="testNoti">휴대폰 알림 테스트</a> · <a href="#" id="diagBtn">수집 상태 점검</a>';
+  if (mode === 'bridge') txt = '관리용 컴퓨터 · 편집 가능 · <a href="#" id="copyTok">다른 컴퓨터 연결 코드 복사</a>' + (PHONE_ALERTS ? ' · <a href="#" id="testNoti">휴대폰 알림 테스트</a>' : '') + ' · <a href="#" id="diagBtn">수집 상태 점검</a>';
   else if (mode === 'token') txt = '이 컴퓨터 편집 가능 · <a href="#" id="editOff">편집 끄기</a>';
   else txt = '보기 전용 · <a href="#" id="editOn">이 컴퓨터에서도 편집 켜기</a>';
   el.innerHTML = txt + (saving ? ' · 저장중...' : '');
@@ -781,7 +783,7 @@ async function showDiag(m) {
   if (m.loginBlockUntil && m.loginBlockUntil > now) lines.push(`네이버 로그인이 풀려서 ${fmtHM(m.loginBlockUntil)}까지 조회를 쉬는 중이에요. 이 컴퓨터 크롬에서 네이버에 다시 로그인해 주세요.`);
   if (m.ssBlockUntil && m.ssBlockUntil > now) lines.push(`연속 실패로 ${fmtHM(m.ssBlockUntil)}까지 스마트스토어 조회를 쉬는 중이에요.`);
   if (!wp && (m.pending || 0) > 0) lines.push(`아직 못 올린 조회 결과가 ${m.pending}개 있어요. 조회(07시, 16시)가 끝나면 자동으로 올라가고, 아래 지금 올리기를 누르면 바로 올라가요. 조회가 끝났는데도 줄지 않고 쌓이기만 하면 업로드 페이지가 안 열렸거나 중간에 닫힌 거라 수집 폴더 auto_run_log.txt 를 확인해 주세요.`);
-  if (lr && lr.lines && lr.lines.length) {
+  if (PHONE_ALERTS && lr && lr.lines && lr.lines.length) {
     // 마지막 정리 때 휴대폰 알림을 보내야 했는데 못 보냈으면 이 컴퓨터 추적기에 알림 이름이 비어 있을 가능성이 큼
     if (m.lastReportSent === false) lines.push(`마지막 정리 때 휴대폰 알림도 못 보냈어요${m.notifyErr && m.notifyErr.e ? ' (' + m.notifyErr.e + ')' : ''}. 알림 이름이 비어 있거나 ntfy 가 받는 모양이 아니면 이래요. 위쪽 휴대폰 알림 테스트를 눌러 확인해 주세요.`);
     else if (m.lastReportSent === true) facts.push('마지막 정리 알림은 휴대폰으로 보냄');
